@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d3a">
+<title>آزمون رایگان استعدادیابی کامپیوتر</title>
+<style>
+:root{--navy:#101d3a;--blue:#2456a6;--cyan:#62d8e8;--paper:#f5f7fc;--ink:#17233d;--muted:#66738d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",sans-serif;background:linear-gradient(145deg,#101d3a,#172d57 55%,#254d7a);color:var(--ink);min-height:100vh;padding:22px 14px}
+.wrap{max-width:760px;margin:auto}
+.panel{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px #06122b66}
+.hero{padding:30px 24px 25px;text-align:center;color:#fff;background:radial-gradient(circle at 15% 15%,#3975bc 0,transparent 35%),linear-gradient(135deg,#142447,#1d4777)}
+.mark{font-size:42px;margin-bottom:8px}
+h1{font-size:25px;margin:5px 0 10px;line-height:1.6}
+.hero p{margin:0;color:#e3efff;line-height:2;font-size:14px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:17px}
+.pill{background:#ffffff1c;border:1px solid #ffffff3d;border-radius:30px;padding:7px 12px;font-size:12px}
+.content{padding:24px}
+.intro{text-align:center;line-height:2;color:#53617b;font-size:14px;margin:0 auto 20px;max-width:570px}
+.btn{border:0;border-radius:14px;background:linear-gradient(135deg,#2863bd,#183e82);color:white;font-weight:bold;font-size:16px;padding:14px 22px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px #204b932b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.center{text-align:center}
+.progressline{height:9px;background:#e9eef7;border-radius:20px;overflow:hidden;margin:5px 0 10px}
+.progressbar{height:100%;width:0;background:linear-gradient(90deg,#2456a6,#58cbdc);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:#74819a;font-size:12px;margin-bottom:20px}
+.qtitle{font-size:19px;line-height:1.9;margin:0 0 18px;color:#17233d}
+.option{display:flex;align-items:center;gap:12px;border:1.5px solid #e3e9f2;border-radius:15px;padding:13px 14px;margin:10px 0;cursor:pointer;transition:.15s;line-height:1.8;background:#fff}
+.option:hover{border-color:#8eaddc;background:#f8fbff}
+.option.selected{border-color:#2863bd;background:#edf4ff;box-shadow:0 0 0 2px #2863bd12}
+.letter{flex:0 0 30px;height:30px;border-radius:10px;background:#edf1f8;color:#31517f;display:grid;place-items:center;font-weight:bold}
+.option.selected .letter{background:#2863bd;color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.back{background:#eef2f8;color:#294365;box-shadow:none}
+.note{font-size:12px;color:#7a879d;line-height:1.9;text-align:center;margin:16px 0 0}
+.hidden{display:none!important}
+.result{text-align:center}
+.result .tag{display:inline-block;background:#eaf4ff;color:#2456a6;border-radius:30px;padding:7px 14px;font-size:13px;margin:4px 0 10px}
+.result h2{font-size:24px;line-height:1.7;margin:5px 0;color:#17233d}
+.result p{line-height:2;color:#56647d;font-size:14px}
+.art{max-width:300px;width:100%;margin:12px auto 16px;display:block}
+.tip{background:#f2f6fc;border:1px solid #e1e9f5;border-radius:16px;padding:14px;text-align:right;line-height:2;color:#40516d;font-size:13px;margin:16px 0}
+.small{font-size:11px;color:#8792a6;margin-top:18px}
+@media(max-width:520px){body{padding:10px}.hero{padding:24px 16px}.content{padding:19px 16px}h1{font-size:22px}.qtitle{font-size:17px}.nav .btn{font-size:14px;padding:13px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="panel">
+<header class="hero">
+<div class="mark">🧠 💻 🚀</div>
+<h1>آزمون رایگان استعدادیابی کامپیوتر</h1>
+<p>کشف کن کدام مسیر دیجیتال به علاقه‌ها و توانایی‌های تو نزدیک‌تر است!</p>
+<div class="pills"><span class="pill">۱۲ پرسش کوتاه</span><span class="pill">مناسب ۱۰ تا ۱۳ سال</span><span class="pill">رایگان و بدون ثبت اطلاعات</span></div>
+</header>
+<main class="content">
+<section id="start">
+<p class="intro">قرار نیست جواب درست یا غلط داشته باشی. فقط گزینه‌ای را انتخاب کن که بیشتر شبیه خودت است. در پایان، یک رشته پیشنهادی می‌بینی که می‌تواند شروع خوبی برای مسیر یادگیری تو باشد.</p>
+<div class="center"><button class="btn" id="begin">شروع آزمون</button></div>
+<p class="note">پاسخ‌ها فقط روی همین دستگاه بررسی می‌شوند و جایی ذخیره یا ارسال نمی‌شوند.</p>
+</section>
+<section id="quiz" class="hidden">
+<div class="progressline"><div class="progressbar" id="bar"></div></div>
+<div class="meta"><span id="counter">پرسش ۱ از ۱۲</span><span>آرام و با دقت پاسخ بده</span></div>
+<h2 class="qtitle" id="question"></h2>
+<div id="options"></div>
+<div class="nav">
+<button class="btn back" id="prev">قبلی</button>
+<button class="btn" id="next" disabled>بعدی</button>
+</div>
+<p class="note">اگر بین دو گزینه شک داشتی، گزینه‌ای را بزن که بیشتر دوست داری انجامش بدهی.</p>
+</section>
+<section id="result" class="hidden result">
+<div class="tag">نتیجه آزمون تو آماده است ✨</div>
+<div id="art"></div>
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<div class="tip" id="resultTip"></div>
+<p>یادت باشد این آزمون فقط یک راهنمای اولیه است. علاقه، تمرین و پشتکار تو از هر نتیجه‌ای مهم‌ترند.</p>
+<div class="center"><button class="btn" id="again">شرکت دوباره در آزمون</button></div>
+<div class="small">این آزمون اطلاعات شخصی یا پاسخ‌های تو را ذخیره نمی‌کند.</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+const questions = [
+{q:"۱. وقتی یک وسیله یا برنامه تازه می‌بینی، بیشتر دوست داری چه کار کنی؟",a:[
+["بفهمم چطور ساخته شده و خودم یکی شبیه آن بسازم","web"],
+["ببینم چطور می‌شود با آن یک بازی جالب ساخت","game"],
+["راه‌های مختلف استفاده از آن را کشف کنم و چیز تازه‌ای بسازم","ai"],
+["اول با همه بخش‌هایش کار کنم و بعد تصمیم بگیرم","mix"]]},
+{q:"۲. اگر برای یک پروژه مدرسه دستت کاملاً باز باشد، کدام را انتخاب می‌کنی؟",a:[
+["ساخت یک صفحه اینترنتی برای معرفی موضوع دلخواهم","web"],
+["ساخت یک بازی که دوستانم بتوانند آن را بازی کنند","game"],
+["ساخت تصویر، فیلم یا یک دستیار هوشمند","ai"],
+["ساخت یک ارائه زیبا و مرتب با متن و عکس","mix"]]},
+{q:"۳. کدام کار بیشتر تو را هیجان‌زده می‌کند؟",a:[
+["تغییر ظاهر و چیدمان یک صفحه تا زیباتر شود","web"],
+["طراحی مرحله، امتیاز و جایزه برای یک بازی","game"],
+["دادن یک دستور خوب به هوش مصنوعی و دیدن نتیجه","ai"],
+["یاد گرفتن یک نرم‌افزار تازه و کشف امکاناتش","mix"]]},
+{q:"۴. اگر در یک بازی یا برنامه مشکلی پیدا کنی، معمولاً چه می‌کنی؟",a:[
+["دنبال راهی می‌گردم که بخش خراب را درست کنم","web"],
+["قانون‌ها و مرحله‌ها را تغییر می‌دهم تا بهتر شود","game"],
+["از ابزار هوشمند کمک می‌گیرم تا چند راه‌حل پیشنهاد دهد","ai"],
+["با آزمون و خطا و کمک گرفتن از آموزش‌ها جلو می‌روم","mix"]]},
+{q:"۵. کدام پروژه را با علاقه بیشتری تا آخر انجام می‌دهی؟",a:[
+["ساخت یک سایت چندصفحه‌ای با بخش‌های گوناگون","web"],
+["ساخت یک بازی با شخصیت و چند مرحله","game"],
+["ساخت یک پوستر یا فیلم جذاب با کمک هوش مصنوعی","ai"],
+["ساخت یک گزارش یا ارائه کامل و مرتب","mix"]]},
+{q:"۶. در یک کار گروهی، دوست داری بیشتر مسئول چه بخشی باشی؟",a:[
+["ساخت و مرتب کردن صفحه‌ها و بخش‌های پروژه","web"],
+["طراحی بازی، امتیازها و چالش‌ها","game"],
+["ایده‌پردازی و ساخت محتوای هوشمند و خلاقانه","ai"],
+["نوشتن، آماده‌سازی فایل‌ها و هماهنگ کردن کارها","mix"]]},
+{q:"۷. اگر بخواهی یک صفحه اینترنتی ساده بسازی، کدام بخش برایت جذاب‌تر است؟",a:[
+["چیدن عنوان، نوشته، عکس و دکمه‌ها کنار هم","web"],
+["اضافه کردن یک بازی کوچک به صفحه","game"],
+["استفاده از هوش مصنوعی برای ساخت متن و تصویر صفحه","ai"],
+["آماده کردن عکس‌ها و نوشته‌ها با نرم‌افزارهای مختلف","mix"]]},
+{q:"۸. در پاورپوینت یا ورد، کدام کار را بیشتر دوست داشتی؟",a:[
+["ساخت صفحه‌های منظم و طراحی ظاهر آن‌ها","web"],
+["ساخت یک بازی پرسش‌وپاسخ با انتخاب گزینه‌ها","game"],
+["استفاده از هوش مصنوعی برای ایده و تولید محتوا","ai"],
+["ساخت کارنامه، جدول، متن و ارائه‌های زیبا","mix"]]},
+{q:"۹. اگر بخواهی با یک ابزار هوشمند کار کنی، کدام ایده را انتخاب می‌کنی؟",a:[
+["کمک گرفتن برای طراحی و ساخت یک سایت","web"],
+["کمک گرفتن برای ساخت شخصیت و داستان یک بازی","game"],
+["ساخت تصویر یا فیلم از روی توضیحی که می‌نویسم","ai"],
+["کمک گرفتن برای درس، تحقیق و کارهای روزمره","mix"]]},
+{q:"۱۰. کدام کار را قبلاً انجام داده‌ای یا دوست داری بیشتر تمرین کنی؟",a:[
+["نوشتن دستورهای ساده برای ساخت یک صفحه یا سایت","web"],
+["ساخت یک بازی ساده با مرحله و امتیاز","game"],
+["نوشتن توضیح دقیق برای ساخت تصویر یا ویدئو با هوش مصنوعی","ai"],
+["ساخت فایل، پوشه، جدول یا ارائه با کامپیوتر","mix"]]},
+{q:"۱۱. وقتی یک بازی انجام می‌دهی، بیشتر به چه چیزی توجه می‌کنی؟",a:[
+["ظاهر منوها و صفحه‌های بازی","web"],
+["قانون بازی، حرکت‌ها، مرحله‌ها و امتیازها","game"],
+["ایده‌های تازه و چیزهایی که می‌شود با هوش مصنوعی ساخت","ai"],
+["همه بخش‌ها؛ دوست دارم ابزارهای مختلف را یاد بگیرم","mix"]]},
+{q:"۱۲. اگر قرار باشد در ماه آینده یک مهارت تازه یاد بگیری، کدام را انتخاب می‌کنی؟",a:[
+["طراحی سایت و ساخت برنامه‌های ساده","web"],
+["ساخت بازی‌های دوبعدی و سه‌بعدی","game"],
+["کار حرفه‌ای‌تر با هوش مصنوعی و ادیت عکس و فیلم","ai"],
+["مهارت‌های کامپیوتری، نرم‌افزارها و کارهای کاربردی","mix"]]}
+];
+const state={answers:Array(questions.length).fill(null),index:0};
+const $=id=>document.getElementById(id);
+function show(id){["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function render(){
+ const q=questions[state.index]; $("counter").textContent=`پرسش ${state.index+1} از ${questions.length}`;
+  $("bar").style.width=((state.index+1)/questions.length*100)+"%";
+   $("question").textContent=q.q; $("options").innerHTML="";
+    q.a.forEach((opt,i)=>{
+      const div=document.createElement("div");div.className="option"+(state.answers[state.index]===i?" selected":"");
+        const letter=document.createElement("span");letter.className="letter";letter.textContent=["الف","ب","پ","ت"][i];
+          const label=document.createElement("span");label.textContent=opt[0];div.append(letter,label);
+            div.addEventListener("click",()=>{state.answers[state.index]=i;render()});
+              $("options").append(div);
+               });
+                $("prev").disabled=state.index===0;
+                 $("next").disabled=state.answers[state.index]===null;
+                  $("next").textContent=state.index===questions.length-1?"دیدن نتیجه":"بعدی";
+                  }
+                  function svgFor(type){
+                   const common=`<svg class="art" viewBox="0 0 320 220" role="img" aria-label="تصویر نمادین رشته پیشنهادی"><rect x="18" y="18" width="284" height="184" rx="28" fill="#eef4ff"/>`;
+                    const drawings={
+                     web:`<rect x="65" y="52" width="190" height="122" rx="12" fill="#fff" stroke="#2863bd" stroke-width="5"/><path d="M66 79h188" stroke="#2863bd" stroke-width="5"/><circle cx="83" cy="66" r="4" fill="#f2a64a"/><circle cx="98" cy="66" r="4" fill="#58b9ce"/><rect x="87" y="98" width="62" height="55" rx="7" fill="#d9e8ff"/><path d="M163 105h68M163 120h54M163 135h61M163 150h42" stroke="#2863bd" stroke-width="7" stroke-linecap="round"/><path d="M137 177v10m46-10v10m-63 0h80" stroke="#2863bd" stroke-width="6" stroke-linecap="round"/>`,
+                      game:`<rect x="70" y="75" width="180" height="92" rx="28" fill="#fff" stroke="#2863bd" stroke-width="5"/><path d="M105 105v34m-17-17h34" stroke="#2863bd" stroke-width="9" stroke-linecap="round"/><circle cx="204" cy="111" r="8" fill="#f0a33b"/><circle cx="225" cy="132" r="8" fill="#59bdce"/><path d="M155 51l10-17 10 17" stroke="#f0a33b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M160 184l-12-15h24z" fill="#58b9ce"/>`,
+                       ai:`<path d="M160 45c-37 0-67 29-67 65 0 22 11 41 29 53v19h76v-19c18-12 29-31 29-53 0-36-30-65-67-65z" fill="#fff" stroke="#2863bd" stroke-width="5"/><path d="M133 108h54M160 81v54" stroke="#58b9ce" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="108" r="22" fill="none" stroke="#2863bd" stroke-width="5"/><path d="M140 183h40m-34 12h28" stroke="#2863bd" stroke-width="6" stroke-linecap="round"/><path d="M78 65l8 9m156-9-8 9M65 124h13m164 0h13" stroke="#f0a33b" stroke-width="6" stroke-linecap="round"/>`
+                        };
+                         return common+drawings[type]+"</svg>";
+                         }
+                         const results={
+                          web:{title:"رشته پیشنهادی: طراحی سایت و برنامه‌نویسی 🌐",text:"به نظر می‌رسد از ساختن، مرتب کردن و کنار هم قرار دادن بخش‌های مختلف یک پروژه لذت می‌بری. در این رشته یاد می‌گیری صفحه‌های اینترنتی و برنامه‌های ساده بسازی و کم‌کم وارد دنیای برنامه‌نویسی شوی.",tip:"مسیر پیشنهادی تو: طراحی صفحه‌های اینترنتی، ساخت پروژه‌های کوچک، یادگیری زبان‌های برنامه‌نویسی و در ادامه ساخت سایت‌های پیشرفته‌تر."},
+                           game:{title:"رشته پیشنهادی: بازی‌سازی 🎮",text:"به نظر می‌رسد ایده‌پردازی، چالش، قانون‌سازی و ساختن تجربه‌های سرگرم‌کننده برایت جذاب است. در این رشته یاد می‌گیری بازی‌های خودت را طراحی و مرحله‌به‌مرحله کامل کنی.",tip:"مسیر پیشنهادی تو: شروع با ابزارهای ساده بازی‌سازی، ساخت بازی‌های دوبعدی و در ادامه آشنایی با بازی‌سازی سه‌بعدی."},
+                            ai:{title:"رشته پیشنهادی: هوش مصنوعی و مهارت‌های کامپیوتری 🤖",text:"به نظر می‌رسد کشف ابزارهای تازه، تولید محتوای خلاقانه و استفاده از فناوری برای انجام کارهای گوناگون را دوست داری. این رشته فرصت می‌دهد مهارت‌های متنوعی در کامپیوتر و هوش مصنوعی یاد بگیری.",tip:"مسیر پیشنهادی تو: کار با ابزارهای هوش مصنوعی، ساخت تصویر و ویدئو، ادیت، نرم‌افزارهای کاربردی و تقویت مهارت‌های کامپیوتری."}
+                            };
+                            function finish(){
+                             const score={web:0,game:0,ai:0};
+                              state.answers.forEach((ans,i)=>{const key=questions[i].a[ans][1];if(key!=="mix")score[key]+=1;else{
+                                // Mixed/general answers provide a small, balanced signal; tie-break is handled below.
+                                  score.web+=0.34;score.game+=0.33;score.ai+=0.33;
+                                   }});
+                                    // Give the four direct skill/experience questions slightly more influence.
+                                     [6,7,8,9,10,11].forEach(i=>{const key=questions[i].a[state.answers[i]][1];if(key!=="mix")score[key]+=0.35});
+                                      const order=["web","game","ai"];
+                                       let winner=order[0];
+                                        for(const k of order.slice(1))if(score[k]>score[winner])winner=k;
+                                         const r=results[winner];$("art").innerHTML=svgFor(winner);$("resultTitle").textContent=r.title;$("resultText").textContent=r.text;$("resultTip").textContent=r.tip;
+                                          show("result");
+                                          }
+                                          $("begin").onclick=()=>{state.index=0;show("quiz");render()};
+                                          $("prev").onclick=()=>{if(state.index>0){state.index--;render()}};
+                                          $("next").onclick=()=>{if(state.answers[state.index]===null)return;if(state.index<questions.length-1){state.index++;render()}else finish()};
+                                          $("again").onclick=()=>{state.answers.fill(null);state.index=0;show("start")};
+                                          </script>
+                                          </body>
+                                          </html>
